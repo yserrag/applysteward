@@ -92,12 +92,21 @@ a{color:var(--green)}
 @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.step.on{animation:none}}
 
-h1{font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spacing:-0.025em;margin:0 0 20px;font-weight:700;max-width:16ch}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spacing:-0.025em;margin:0 0 20px;font-weight:700;max-width:18ch}
 h2{font-size:28px;line-height:1.2;letter-spacing:-0.015em;margin:0 0 8px;font-weight:700}
 .lede{font-size:19px;color:var(--muted);max-width:58ch;margin:0 0 28px}
 .intro p{max-width:58ch}
 
-.facts{margin:0 0 32px;padding:0;list-style:none;color:var(--muted);font-size:15px;display:grid;gap:6px}
+.facts{margin:0 0 28px;padding:0;list-style:none;color:var(--muted);font-size:15px;display:flex;flex-wrap:wrap;gap:6px 22px}
+.facts li::before{content:"\2713";color:var(--green);font-weight:700;margin-right:6px}
+.hero-cta{margin:0 0 16px}
+.how{color:var(--muted);font-size:15.5px;margin:0}
+.nav[hidden]{display:none}
+.break{margin:40px 0 0;padding:18px 20px;border:1px dashed var(--line);border-radius:6px;max-width:70ch;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.break p{margin:0;color:var(--muted)}
+.break b{color:var(--ink)}
+.break .btn{display:inline-block;text-decoration:none}
+a.btn{display:inline-block;text-decoration:none}
 
 fieldset{border:0;margin:0 0 28px;padding:0;min-width:0}
 legend,.label{display:block;font-weight:700;font-size:16px;margin:0 0 4px;padding:0}
@@ -290,7 +299,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--green);outline:none;b
 .care p:last-child{margin:0}
 
 /* finish */
-.done-actions{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 32px}
+.done-actions{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 6px}
+.more-actions{margin:0 0 28px;font-size:15px;color:var(--muted)}
+.more-actions .btn-link{padding:8px 6px}
 .todo{list-style:none;margin:0;padding:0;counter-reset:t}
 .todo li{counter-increment:t;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:16px 0;border-top:1px solid var(--line)}
 .todo li::before{content:counter(t);width:28px;height:28px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font-size:14px;font-weight:700}
@@ -340,7 +351,7 @@ footer .legal strong{color:var(--ink);font-weight:500}
 
 <header class="top">
   <a class="brand" href="./">ApplySteward™<span>AI job-search aide</span></a>
-  <span class="toplinks"><a class="gh" href="arcade/">Arcade</a><a class="gh" href="desk/">Your desk</a></span>
+  <span class="toplinks"><a class="gh" href="arcade/">Play the game</a><a class="gh" href="desk/">Your desk</a></span>
 </header>
 
 <main class="wrap">
@@ -349,16 +360,16 @@ footer .legal strong{color:var(--ink);font-weight:500}
 
     <!-- 0 welcome -->
     <section class="step intro" data-step="0" data-name="Start">
-      <h1>Tell your job search what a good job looks like.</h1>
-      <p class="lede">Answer a few simple questions about the job you want. Your answers become a short set of rules you hand to an AI helper, such as ChatGPT. From then on it sorts every job you show it into three piles: worth applying for, check first, or skip.</p>
-      <div class="tray-mobile" id="tray-mobile"></div>
+      <h1>Stop reading job adverts that were never right for you.</h1>
+      <p class="lede">Answer a few simple questions about the job you want. From then on, every job you find is sorted into three piles: worth applying for, check first, or skip.</p>
+      <p class="hero-cta"><button class="btn btn-primary" type="button" id="start1">Start setup, free</button></p>
       <ul class="facts">
-        <li>New to AI? That's fine. You don't need to know anything about it, and the free versions are enough.</li>
-        <li>Takes about six minutes. You can change anything later.</li>
-        <li>Nothing to install. You copy one piece of text and paste it in. We show you how.</li>
-        <li>Your answers stay on this device. There is no account to create here.</li>
-        <li>It never applies for you. You decide what to send.</li>
+        <li>Free, with no account</li>
+        <li>About six minutes</li>
+        <li>Your answers stay on your device</li>
       </ul>
+      <div class="tray-mobile" id="tray-mobile"></div>
+      <p class="how">New to AI? That's fine. Your answers become a short set of rules. You copy them once and paste them into an AI helper, such as ChatGPT, and we show you how. There is nothing to install, and it never applies for you.</p>
     
     </section>
 
@@ -577,7 +588,7 @@ footer .legal strong{color:var(--ink);font-weight:500}
         </div>
         <div class="nudge" id="n-sources" hidden>
           <strong>Turn your searches into email alerts</strong>
-          Your aide can only screen what lands in your inbox. Save each search on the boards you use as a daily email alert, and follow your target companies' career pages where they offer alerts.
+          Your AI helper can only screen what lands in your inbox. Save each search on the boards you use as a daily email alert, and follow your target companies' career pages where they offer alerts.
         </div>
       </fieldset>
 
@@ -640,10 +651,9 @@ footer .legal strong{color:var(--ink);font-weight:500}
       <h2>Your rules are ready<span id="done-name"></span></h2>
       <p class="lede">That's the hard thinking done. Now hand your rules to an AI helper. It takes about two minutes, there is nothing to install, and you can't break anything.</p>
       <div class="done-actions">
-        <button class="btn btn-primary" type="button" id="copy-setup">Copy my setup</button>
-        <button class="btn btn-quiet" type="button" id="download">Save a copy</button>
-        <button class="btn-link" type="button" id="copy">Copy just my rules</button>
+        <a class="btn btn-primary" id="open-ai" href="https://chatgpt.com/" target="_blank" rel="noopener">Copy my setup and open ChatGPT</a>
       </div>
+      <p class="more-actions">Other options: <button class="btn-link" type="button" id="copy-setup">Copy my setup only</button><button class="btn-link" type="button" id="download">Save a copy</button><button class="btn-link" type="button" id="copy">Copy just my rules</button></p>
       <ol class="todo" id="todo"></ol>
       <aside class="care" aria-label="Looking after yourself">
         <h3>Looking after yourself counts too</h3>
@@ -655,7 +665,7 @@ footer .legal strong{color:var(--ink);font-weight:500}
 
     <div class="nav" id="nav">
       <button class="btn btn-quiet" type="button" id="back" hidden>Back</button>
-      <button class="btn btn-primary" type="button" id="next">Start setup</button>
+      <button class="btn btn-primary" type="button" id="next">Continue</button>
       <button class="btn-link" type="button" id="reset" hidden>Clear my answers</button>
       <p class="shared" id="shared" hidden>On a shared or public computer? Press <b>Clear my answers</b> before you leave, so the next person can't see them.</p>
       <span class="count" id="count"></span>
@@ -697,9 +707,9 @@ footer .legal strong{color:var(--ink);font-weight:500}
 
 <section class="more" id="more" aria-labelledby="more-h">
   <div class="more-in">
-    <h2 id="more-h">A week with your aide</h2>
+    <h2 id="more-h">A week with ApplySteward</h2>
     <p class="lede">Sorting jobs is only the start. Here is what else it can do, using only what you tell it.</p>
-    <ol class="week"><li><div class="w-text"><p class="w-when">Monday, 8am</p><h3>Your morning brief</h3><p>Three things to do today, new roles worth a look, and who you're still waiting to hear from.</p></div><div class="w-ex"><b>Today</b><br>1. Apply to Delivery Lead at Fabrikam, closes Friday<br>2. Follow up with Priya at Contoso<br>3. Reply to the recruiter at Tailspin</div></li><li><div class="w-text"><p class="w-when">Monday, 9am</p><h3>Every alert, sorted</h3><p>Each role is checked against your pay floor, locations and deal-breakers. Scam-like adverts are caught before they waste your evening.</p></div><div class="w-ex"><b>14 alerts in.</b> 3 worth sending, 2 to check, 9 skipped. Two skipped for no company named.</div></li><li><div class="w-text"><p class="w-when">Tuesday</p><h3>A CV tailored to the role <span class="tag">Coming in Pro</span></h3><p>Your experience reordered and reworded to match the advert. It never invents anything; gaps are flagged for you to decide.</p></div><div class="w-ex">Moved <i>Led an 8-person system move</i> to the top.<br><b>Gap:</b> the advert asks for PRINCE2, which isn't on your CV.</div></li><li><div class="w-text"><p class="w-when">Wednesday</p><h3>Messages drafted, ready to send</h3><p>Recruiter notes, referral requests and follow-ups, short and in your voice. You review them and press send.</p></div><div class="w-ex">Hi Priya, I applied for the Programme Manager role last Tuesday and wanted to add one thing: I led a similar rollout across four sites…</div></li><li><div class="w-text"><p class="w-when">Thursday</p><h3>Interview practice <span class="tag">Coming in Pro</span></h3><p>Likely questions for the role, your best stories ready to use, and honest feedback on your answers.</p></div><div class="w-ex"><b>Q:</b> Tell me about a project that went off track.<br><b>Tip:</b> lead with the three-week recovery, not the delay.</div></li><li><div class="w-text"><p class="w-when">Friday</p><h3>A weekly review</h3><p>What's working, what to change and which follow-ups are overdue. Rejections are treated as information, not a verdict on you.</p></div><div class="w-ex"><b>Working:</b> replies doubled once you tailored your CV.<br><b>Next week:</b> follow up on the six applications listed.</div></li></ol>
+    <ol class="week"><li><div class="w-text"><p class="w-when">Monday, 8am</p><h3>Your morning brief</h3><p>Three things to do today, new roles worth a look, and who you're still waiting to hear from.</p></div><div class="w-ex"><b>Today</b><br>1. Apply to Delivery Lead at Fabrikam, closes Friday<br>2. Follow up with Priya at Contoso<br>3. Reply to the recruiter at Tailspin</div></li><li><div class="w-text"><p class="w-when">Monday, 9am</p><h3>Every alert, sorted</h3><p>Each role is checked against your pay floor, locations and deal-breakers. Scam-like adverts are caught before they waste your evening.</p></div><div class="w-ex"><b>14 alerts in.</b> 3 worth sending, 2 to check, 9 skipped. Two skipped for no company named.</div></li><li><div class="w-text"><p class="w-when">Tuesday</p><h3>A CV tailored to the role <span class="tag">Coming soon</span></h3><p>Your experience reordered and reworded to match the advert. It never invents anything; gaps are flagged for you to decide.</p></div><div class="w-ex">Moved <i>Led an 8-person system move</i> to the top.<br><b>Gap:</b> the advert asks for PRINCE2, which isn't on your CV.</div></li><li><div class="w-text"><p class="w-when">Wednesday</p><h3>Messages drafted, ready to send</h3><p>Recruiter notes, referral requests and follow-ups, short and in your voice. You review them and press send.</p></div><div class="w-ex">Hi Priya, I applied for the Programme Manager role last Tuesday and wanted to add one thing: I led a similar rollout across four sites…</div></li><li><div class="w-text"><p class="w-when">Thursday</p><h3>Interview practice</h3><p>Likely questions for the role, your best stories ready to use, and honest feedback on your answers.</p></div><div class="w-ex"><b>Q:</b> Tell me about a project that went off track.<br><b>Tip:</b> lead with the three-week recovery, not the delay.</div></li><li><div class="w-text"><p class="w-when">Friday</p><h3>A weekly review</h3><p>What's working, what to change and which follow-ups are overdue. Rejections are treated as information, not a verdict on you.</p></div><div class="w-ex"><b>Working:</b> replies doubled once you tailored your CV.<br><b>Next week:</b> follow up on the six applications listed.</div></li></ol>
     <div class="deskshow">
       <div class="ds-text">
         <h2>Your desk: the whole search on one page</h2>
@@ -709,7 +719,7 @@ footer .legal strong{color:var(--ink);font-weight:500}
           <li>Follow-ups flagged when a week has passed with no reply</li>
           <li>Your pipeline from first find to offer, with a filterable list of every role</li>
           <li>Interview practice and help replying to an offer, when a job gets that far</li>
-          <li>Private to your device. Nothing is uploaded</li>
+          <li>Private to your device. Nothing is sent to ApplySteward</li>
         </ul>
         <p class="ds-cta"><a class="btn btn-primary" href="desk/#demo">See it with example data</a></p>
       </div>
@@ -738,6 +748,10 @@ footer .legal strong{color:var(--ink);font-weight:500}
       <li><b>Never applies or sends anything</b> without you.</li>
     </ul>
     <p><button class="btn btn-primary" type="button" id="start2">Start setup, free</button></p>
+    <div class="break">
+      <p><b>Need a break from the job hunt?</b> Play Rejection Invaders, a free 80s arcade game for job seekers. Two minutes, no sign-up.</p>
+      <a class="btn btn-quiet" href="arcade/">Play the game</a>
+    </div>
     <h2 class="faq-h">Questions</h2>
     <div class="faq"><details><summary>I've never used AI. Can I do this?</summary><p>Yes. If you can copy and paste, you can use it. You answer a few questions, copy one piece of text and paste it into an AI helper such as ChatGPT. Then you paste in job adverts and it tells you which are worth your time. You can't break anything, and it never sends or applies for anything.</p></details><details><summary>Is ApplySteward free?</summary><p>Yes, for personal use, while I test it. Setting up your rules, the job site suggestions, sorting jobs, your desk, writing messages, interview practice and the weekly review are all included. There is no account, no card and no subscription. If paid extras ever come, I'll say so clearly here first.</p></details><details><summary>Does it apply for jobs for me?</summary><p>No. It screens, tracks and drafts. You decide what to send and you press send every time. That protects your reputation and your accounts on job sites.</p></details><details><summary>Which AI do I need?</summary><p>Any one of Claude, ChatGPT, Gemini or Microsoft Copilot, and the free versions are enough to start. Having your inbox checked for you each morning currently needs a paid Claude plan.</p></details><details><summary>Is my data safe?</summary><p>What you type on this site stays on your own device. There is no account to create here, and we never see your answers, your CV or your emails. They go only where you paste them: into your own AI helper. On a shared computer, press Clear my answers before you leave.</p></details><details><summary>Which job boards should I use?</summary><p>The setup questions suggest the main job sites for your country and specialist ones for your field, such as NHS Jobs, eFinancialCareers or Tes. You ask those sites to email you new jobs each day, and your AI helper does the sorting.</p></details><details><summary>Who built it?</summary><p>Yousef Serrag, who is learning to build with AI and shares ApplySteward free to help people find work and feel at ease with AI. Feedback is very welcome on LinkedIn.</p></details></div>
   </div>
@@ -747,7 +761,6 @@ footer .legal strong{color:var(--ink);font-weight:500}
   <p>ApplySteward is an independent project. It works with Claude and is not affiliated with or endorsed by Anthropic.</p>
   <p>It screens, tracks and drafts. It never applies or sends anything for you, and it can't promise outcomes.</p>
   <p class="legal"><strong>© 2026 Yousef Serrag. All rights reserved.</strong> ApplySteward™, this site, its design, wording, skills and instructions are protected by copyright. You may use them for your own job search. Copying, adapting, reselling or redistributing any part of ApplySteward, or using it in a commercial product or service, is not permitted without written permission.</p>
-  <p>Need a break? Play <a href="arcade/">Rejection Invaders</a>, a free 80s arcade game for job seekers.</p>
   <p><a href="privacy/">Privacy</a> · Contact: <a href="https://www.linkedin.com/in/yserrag">LinkedIn</a></p>
 </footer>
 
@@ -1044,8 +1057,10 @@ footer .legal strong{color:var(--ink);font-weight:500}
     steps[cur].classList.add("on");
     var next = document.getElementById("next"), back = document.getElementById("back");
     back.hidden = cur === 0;
-    next.hidden = cur === last;
-    next.textContent = cur === 0 ? (maxReached > 0 ? "Carry on where I left off" : "Start setup") : (cur === last - 1 ? "Finish" : "Continue");
+    next.hidden = cur === last || cur === 0;
+    next.textContent = cur === last - 1 ? "Finish" : "Continue";
+    document.getElementById("start1").textContent = maxReached > 0 ? "Carry on where I left off" : "Start setup, free";
+    document.getElementById("nav").hidden = cur === 0 && !(maxReached > 0);
     document.getElementById("count").textContent = "";
     document.getElementById("reset").hidden = !(maxReached > 0 && (cur === 0 || cur === last));
     document.getElementById("shared").hidden = !(maxReached > 0 && cur === last);
@@ -1091,10 +1106,12 @@ footer .legal strong{color:var(--ink);font-weight:500}
   function finish(){
     document.getElementById("done-name").textContent = v(state.name) ? ", " + v(state.name) : "";
     var items = [], name = ai(), other = name && name !== "Claude";
+    var helper = name || "ChatGPT", oa = document.getElementById("open-ai");
+    oa.href = AI_URL[helper]; oa.textContent = "Copy my setup and open " + helper;
     var paste = "On a computer, hold Ctrl (Cmd on a Mac) and press V. On a phone, press and hold in the box, then tap Paste.";
     if(!name)
-      items.push(item("Pick an AI helper", "An AI helper is a website where you type a message and it writes back. Any of these will do, and each has a free version: " + link("ChatGPT") + ", " + link("Claude") + ", " + link("Gemini") + " or " + link("Copilot") + ". It may ask you to sign up first.", true));
-    items.push(item("Give it your rules", "Press <b>Copy my setup</b> at the top of this page. " + (name ? "Open " + link(name) + "." : "Open your AI helper.") + " Click in the box where you type, paste, and press Enter. " + paste + " It will write back to say it has read your rules."));
+      items.push(item("About AI helpers", "An AI helper is a website where you type a message and it writes back. The green button opens ChatGPT, which has a free version. It may ask you to sign up first. Prefer another? Press <b>Copy my setup only</b>, then open " + link("Claude") + ", " + link("Gemini") + " or " + link("Copilot") + " yourself.", true));
+    items.push(item("Give it your rules", "Press the green button at the top of this page. It copies your setup and opens " + helper + " in a new tab. There, click in the box where you type, paste, and press Enter. " + paste + " It will write back to say it has read your rules."));
     items.push(item("Show it a job", "Open a job advert, or an email from a job site. Copy the words and paste them into the same chat. For each job it tells you <b>Sendworthy</b> (worth applying for), <b>Not yet</b> (check something first) or <b>Skip</b>, with the reason. If it gets one wrong, say so and it will suggest a change to your rules. Prefer talking to typing? Most AI helpers have a microphone button."));
     items.push(item("Keep track on your desk", 'Your desk is your to-do list for the search. Open <a href="desk/">your desk</a>, press Start my tracker, and paste in the table your AI helper gave you. You can also add a job yourself.'));
     var names = boardNames();
@@ -1120,11 +1137,12 @@ footer .legal strong{color:var(--ink);font-weight:500}
   function toast(msg){ var el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); setTimeout(function(){ el.classList.remove("show"); }, 1800); }
 
   document.getElementById("next").addEventListener("click", function(){
-    if(cur === 0 && maxReached > 0){ go(Math.min(maxReached, last)); return; }
     if(!validate(cur)) return;
     go(cur + 1);
   });
-  document.getElementById("start2").addEventListener("click", function(){ document.getElementById("next").click(); });
+  function start(where){ count("start-clicked-" + where); if(maxReached > 0){ go(Math.min(maxReached, last)); return; } go(1); }
+  document.getElementById("start1").addEventListener("click", function(){ start("top"); });
+  document.getElementById("start2").addEventListener("click", function(){ start("bottom"); });
   document.getElementById("back").addEventListener("click", function(){ go(cur - 1); });
   document.getElementById("download").addEventListener("click", function(){
     var blob = new Blob([build() + "\n"], {type:"text/markdown"});
@@ -1154,6 +1172,8 @@ footer .legal strong{color:var(--ink);font-weight:500}
   document.getElementById("roles-help").addEventListener("click", function(){ copyText(rolesQuestion(), "Copied. Paste it into any AI helper."); count("roles-help-copied"); });
   document.getElementById("copy").addEventListener("click", function(){ copyText(build(), "Your rules are copied"); count("rules-copied"); });
   document.getElementById("copy-setup").addEventListener("click", function(){ copyText(setup(), "Copied. Now paste it into your AI helper."); count("setup-copied"); });
+  // The link opens the helper's own home page. The setup travels only on this device's clipboard, never in the address.
+  document.getElementById("open-ai").addEventListener("click", function(){ copyText(setup(), "Copied. Paste it into the new tab."); count("setup-copied"); count("helper-opened-" + (ai() || "ChatGPT").toLowerCase()); });
   document.getElementById("reset").addEventListener("click", function(){
     if(!window.confirm("Clear your answers from this device? Press Save a copy first if you want to keep them.")) return;
     try{ localStorage.removeItem(KEY); }catch(e){}

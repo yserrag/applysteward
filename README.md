@@ -98,7 +98,7 @@ Ideas being explored, with no dates or prices yet. Tell me which would help you 
 
 ### Simplest: nothing to install
 
-Finish the setup wizard at [applysteward.com](https://applysteward.com) and click **Copy my setup**. Paste it into a new chat in Claude, ChatGPT, Gemini or Copilot, then paste a few job alerts. That is the whole setup. The options below save it permanently, so you don't paste it into each new chat.
+Finish the setup wizard at [applysteward.com](https://applysteward.com) and press the green **Copy my setup and open** button (or **Copy my setup only**). Paste it into a new chat in Claude, ChatGPT, Gemini or Copilot, then paste a few job alerts. That is the whole setup. The options below save it permanently, so you don't paste it into each new chat.
 
 ### Option A: claude.ai (web or desktop)
 
