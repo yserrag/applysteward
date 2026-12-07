@@ -54,6 +54,8 @@ canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
 .legend img{image-rendering:pixelated;height:6cqw;justify-self:center}
 .legend b{font-weight:normal}
 .btn{font-family:'Press Start 2P',monospace;font-size:3.4cqw;padding:2.6cqw 4.5cqw;margin-top:1cqw;color:#05010c;background:var(--cyan);border:none;border-radius:1cqw;box-shadow:0 .9cqw 0 #138c8a,0 0 3cqw rgba(54,249,246,.6);cursor:pointer}
+.mode{font-family:'Press Start 2P',monospace;font-size:2.6cqw;padding:1.6cqw 3cqw;margin-top:2cqw;color:var(--cyan);background:transparent;border:.4cqw solid var(--cyan);border-radius:1cqw;cursor:pointer}
+.mode b{color:#ffd23f}
 .btn:active{transform:translateY(.6cqw);box-shadow:0 .3cqw 0 #138c8a}
 .btn.alt{background:transparent;color:var(--pink);border:.5cqw solid var(--pink);box-shadow:0 0 2cqw rgba(255,79,216,.4);font-size:2.6cqw}
 .blink{animation:blink 1s steps(2,start) infinite}
@@ -112,6 +114,7 @@ canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
       <div class="sect">ON THE FLOOR</div>
       <div class="legend" id="items"></div>
       <button class="btn" id="startBtn"><span class="blink">INSERT COIN ▶</span></button>
+      <button class="mode" id="modeBtn">MODE: <b id="modeTxt">EASY</b> (TAP TO CHANGE)</button>
       <div class="ctrl">ARROWS OR WASD TO MOVE · P PAUSE · M SOUND</div>
       <div class="hint">ON A PHONE: SWIPE ANYWHERE OR USE THE ARROW PAD.<br>TURN A LITTLE EARLY AND YOU WILL TAKE THE NEXT CORNER.</div>
       <div class="hiline" id="titleHi">HI-SCORE 000000</div>
@@ -291,14 +294,18 @@ let state='title',paused=false,level=1,score=0,lives=3,hi=0,overlayAt=0;
 try{hi=parseInt(localStorage.getItem('ghosted.hi'),10)||0;}catch(e){}
 let relStart=0,player,ghosts=[],fright=0,frightMax=0,eatChain=0,modeT=0,modeIdx=0,stateT=0,bonus=null,bonusShown=0,floats=[],caught=0,levelStart=0,killer='ats',swipeStart=null,nextT=0,msg=null,lastMilestone=0;
 const MODES=[['scatter',7],['chase',20],['scatter',7],['chase',20],['scatter',5],['chase',1e9]];
-const pSpeed=()=>Math.min(118,90+level*4),gSpeed=()=>Math.min(112,78+level*5);
-const frightDur=()=>Math.max(2.2,7-(level-1)*.9);
+let easy=matchMedia('(pointer:coarse)').matches;
+try{const m=localStorage.getItem('ghosted.mode');if(m)easy=m==='easy';}catch(e){}
+const pSpeed=()=>Math.min(118,90+level*4)*(easy?.85:1),gSpeed=()=>Math.min(112,78+level*5)*(easy?.72:1);
+const frightDur=()=>easy?Math.max(4,9-(level-1)*.8):Math.max(2.2,7-(level-1)*.9);
+function showMode(){const t=document.getElementById('modeTxt');if(t)t.textContent=easy?'EASY':'ARCADE';}
+function toggleMode(){easy=!easy;try{localStorage.setItem('ghosted.mode',easy?'easy':'arcade');}catch(e){}showMode();}
 
 function makePlayer(){return {x:cx(START.c),y:cy(START.r),dir:'left',next:'left',anim:0,face:'left'};}
 function makeGhosts(){const rel=[0,1.5,5,9].map(t=>t/Math.min(2,1+(level-1)*.2));
  return GHOSTS.map((g,i)=>({...g,x:i===0?cx(OUT.c):cx(HOUSE.c-1+((i-1)%3)),y:i===0?cy(OUT.r):cy(HOUSE.r),dir:i===0?'left':'up',mode:i===0?'active':'house',release:rel[i],scared:false,eyes:false,anim:0,bob:i}));}
 
-function startGame(){initAudio();level=1;score=0;lives=3;caught=0;track('ghosted-start');resetDots();startLevel();}
+function startGame(){initAudio();level=1;score=0;lives=3;caught=0;track('ghosted-start');track(easy?'ghosted-mode-easy':'ghosted-mode-arcade');resetDots();startLevel();}
 function startLevel(){hide();lastMilestone=0;msg=null;setTimeout(()=>say(level===1?'Collect every invite. Avoid the ghosts!':'Floor '+level+'. The ghosts got faster. So did you.','#fede5d',2.4),2000);player=makePlayer();ghosts=makeGhosts();fright=0;eatChain=0;modeT=0;modeIdx=0;bonus=null;bonusShown=0;floats=[];state='ready';stateT=2;levelStart=relStart=performance.now()+2000;SFX.jingle();}
 function resetPositions(){player=makePlayer();ghosts=makeGhosts();fright=0;eatChain=0;state='ready';stateT=1.6;relStart=performance.now()+1600;}
 function nextLevel(){level++;resetDots();startLevel();}
@@ -398,7 +405,7 @@ function update(dt){
   if(g.mode==='leaving'){const sp=60*dt;if(Math.abs(g.x-cx(HOUSE.c))>1){g.x+=Math.sign(cx(HOUSE.c)-g.x)*Math.min(sp,Math.abs(cx(HOUSE.c)-g.x));}else{g.x=cx(HOUSE.c);g.y-=sp;if(g.y<=cy(OUT.r)){g.y=cy(OUT.r);g.mode='active';g.dir=Math.random()<.5?'left':'right';}}continue;}
   if(g.mode==='entering'){const sp=120*dt;g.x=cx(HOUSE.c);g.y+=sp;if(g.y>=cy(HOUSE.r)){g.y=cy(HOUSE.r);g.eyes=false;g.scared=false;g.mode='leaving';}continue;}
   const inTunnel=Math.abs(g.y-cy(TUNNEL_ROW))<2&&(g.x<cx(4)||g.x>cx(14));
-  const sp=g.eyes?190:g.scared?52:inTunnel?45:gSpeed();
+  const sp=g.eyes?190:g.scared?(easy?40:52):inTunnel?(easy?36:45):gSpeed();
   stepEntity(g,sp*dt,ghostDecide);
   if(g.mode==='entering')continue;
   if(!g.eyes&&Math.hypot(g.x-player.x,g.y-player.y)<T*.6){
@@ -501,7 +508,7 @@ addEventListener('blur',()=>{for(const k in keys)keys[k]=false;});
 function togglePause(){if(state!=='play'&&state!=='ready'&&!paused)return;paused=!paused;if(paused)show('pauseOv');else{$('pauseOv').classList.remove('show');document.body.classList.add('playing');}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&(state==='play'||state==='ready')&&!paused)togglePause();});
 function btn(id,fn){$(id).addEventListener('click',e=>{e.currentTarget.blur();initAudio();fn();});}
-btn('startBtn',startGame);btn('nextBtn',nextLevel);btn('againBtn',startGame);btn('resumeBtn',togglePause);btn('pauseBtn',togglePause);btn('muteBtn',toggleMute);
+btn('startBtn',startGame);btn('modeBtn',toggleMode);showMode();btn('nextBtn',nextLevel);btn('againBtn',startGame);btn('resumeBtn',togglePause);btn('pauseBtn',togglePause);btn('muteBtn',toggleMute);
 function toggleMute(){muted=!muted;$('muteBtn').textContent='SOUND: '+(muted?'OFF':'ON');}
 $('shareBtn').addEventListener('click',e=>{e.currentTarget.blur();const t=`I reached ${rankOf(score)} with ${score} pts in GHOSTED 👻 Can you get past Recruiter Silence? Play free: applysteward.com/arcade/ghosted`;
  track('ghosted-share');const box=$('shareBox');box.textContent=t;box.style.display='block';
