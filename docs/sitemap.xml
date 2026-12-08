@@ -2,22 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://applysteward.com/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://applysteward.com/desk/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://applysteward.com/privacy/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-20</lastmod>
+  </url>
+  <url>
+    <loc>https://applysteward.com/guides/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://applysteward.com/guides/sort-job-alerts-with-ai/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://applysteward.com/guides/follow-up-after-no-response/</loc>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://applysteward.com/arcade/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://applysteward.com/arcade/ghosted/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 </urlset>
