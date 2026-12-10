@@ -118,6 +118,7 @@ h2{font-size:28px;line-height:1.2;letter-spacing:-0.015em;margin:0 0 8px;font-we
 .gcard img{width:100%;height:auto;display:block}
 .gcard b{color:#fff;font-size:19px;padding:8px 16px 0}
 .gcard span{color:#c9c6dc;font-size:15px;padding:0 16px}
+.gcard small.new{font-family:inherit;font-size:11px;background:#ff4fd8;color:#05010c;border-radius:4px;padding:2px 6px;vertical-align:3px;margin-left:6px}
 .gcard em{font-style:normal;font-weight:700;color:#ffd23f;padding:4px 16px 0}
 .break{margin:40px 0 0;padding:18px 20px;border:1px dashed var(--line);border-radius:6px;max-width:70ch;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
 .break p{margin:0;color:var(--muted)}
@@ -386,7 +387,7 @@ footer .legal strong{color:var(--ink);font-weight:500}
         <li>Your answers stay on your device</li>
         <li>Kind words built in</li>
       </ul>
-      <p class="gamechip">Need a breather? Play our two free games: <a href="arcade/" data-g="hero-invaders">Rejection Invaders</a> and <a href="arcade/ghosted/" data-g="hero-ghosted">Ghosted</a>.</p>
+      <p class="gamechip">Need a breather? Play our free games: <a href="arcade/" data-g="hero-invaders">Rejection Invaders</a>, <a href="arcade/ghosted/" data-g="hero-ghosted">Ghosted</a> and <a href="arcade/climb/" data-g="hero-climb">Career Climb</a>.</p>
       <div class="tray-mobile" id="tray-mobile"></div>
       <p class="how">New to AI? That's fine. Your answers become a short set of rules. You copy them once and paste them into an AI helper, such as ChatGPT, and we show you how. There is nothing to install, and it never applies for you.</p>
     
@@ -768,7 +769,7 @@ footer .legal strong{color:var(--ink);font-weight:500}
         <li><b>Encouragement as you go:</b> friendly notes through setup and on your desk, like celebrating an interview as a real step forward.</li>
         <li><b>A kind AI helper:</b> your rules ask it to point out what is genuinely going well, treat rejection and silence as information rather than a verdict on you, and never give false praise.</li>
         <li><b>Support when it's heavy:</b> if you tell it you are struggling, it responds as a person first and reminds you that free help is there, such as Samaritans on 116 123 in the UK and Ireland.</li>
-        <li><b>Free guides</b> on <a href="guides/">CVs, interviews, redundancy and more</a>, each ending with a word for the hard days. And two free <a href="arcade/">arcade games</a> for a laugh when you need a break.</li>
+        <li><b>Free guides</b> on <a href="guides/">CVs, interviews, redundancy and more</a>, each ending with a word for the hard days. And three free <a href="#games">arcade games</a> for a laugh when you need a break.</li>
       </ul>
     </div>
     <ul class="also">
@@ -780,8 +781,8 @@ footer .legal strong{color:var(--ink);font-weight:500}
     </ul>
     <p><button class="btn btn-primary" type="button" id="start2">Start setup, free</button></p>
     <section class="games" id="games" aria-labelledby="games-h">
-      <h2 id="games-h">Two free games for a well-earned break</h2>
-      <p>Job hunting is serious. These aren't. Two quick 80s-style arcade games made for job seekers. No sign-up, about two minutes a round, and they work on phones too.</p>
+      <h2 id="games-h">Three free games for a well-earned break</h2>
+      <p>Job hunting is serious. These aren't. Three quick 80s-style arcade games made for job seekers. No sign-up, about two minutes a round, and they work on phones too.</p>
       <div class="gcards">
         <a class="gcard" href="arcade/" data-g="card-invaders">
           <img src="arcade/thumb-invaders.jpg" alt="Rejection Invaders game screen" width="640" height="336" loading="lazy">
@@ -794,6 +795,12 @@ footer .legal strong{color:var(--ink);font-weight:500}
           <b>Ghosted</b>
           <span>Collect interview invites around the office maze and dodge the ghosts of the job hunt. Grab a Referral to turn the tables.</span>
           <em>Play Ghosted &rarr;</em>
+        </a>
+        <a class="gcard" href="arcade/climb/" data-g="card-climb">
+          <img src="arcade/climb/thumb-climb.jpg" alt="Career Climb game screen" width="640" height="336" loading="lazy">
+          <b>Career Climb <small class="new">NEW</small></b>
+          <span>Climb the vines to The Offer, dodge the red tape and drop coffee on the paperwork.</span>
+          <em>Play Career Climb &rarr;</em>
         </a>
       </div>
     </section>
