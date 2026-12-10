@@ -8,7 +8,7 @@
 <meta name="copyright" content="© 2026 Yousef Serrag. All rights reserved.">
 <meta name="author" content="Yousef Serrag">
 <title>ApplySteward: AI job-search aide that sorts your job alerts</title>
-<meta name="description" content="Free AI job-search aide. Sorts your job alerts into worth sending, check first and skip, writes a daily brief, drafts follow-ups, shows your whole search on one page and suggests the right job boards. Works with ChatGPT, Claude, Gemini and Copilot.">
+<meta name="description" content="Free AI job-search aide. Sorts your job alerts into worth sending, check first and skip, writes a daily brief, drafts follow-ups, shows your whole search on one page and suggests the right job boards, with kind encouragement along the way. Works with ChatGPT, Claude, Gemini and Copilot.">
 <link rel="canonical" href="https://applysteward.com/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#1F5C47">
@@ -102,6 +102,23 @@ h2{font-size:28px;line-height:1.2;letter-spacing:-0.015em;margin:0 0 8px;font-we
 .hero-cta{margin:0 0 16px}
 .how{color:var(--muted);font-size:15.5px;margin:0}
 .nav[hidden]{display:none}
+.kind{margin:40px 0 0;padding:22px 24px;background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:6px;max-width:70ch;display:grid;grid-template-columns:120px 1fr;gap:6px 22px;align-items:start}
+.kind img{width:120px;height:auto;border-radius:12px;grid-row:span 3}
+.kind h2{margin:0;font-size:22px}
+.kind p{margin:0}
+.kind ul{margin:4px 0 0;padding-left:20px}
+@media (max-width:560px){.kind{grid-template-columns:1fr}.kind img{width:110px;grid-row:auto}}
+.gamechip{margin:-10px 0 22px;font-size:15px;color:var(--muted)}
+.games{margin:44px 0 0;max-width:900px}
+.games h2{margin:0 0 8px}
+.games>p{margin:0 0 18px;max-width:70ch;color:var(--muted)}
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.gcard{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:#14121f;border-radius:12px;overflow:hidden;padding:0 0 16px;border:1px solid #2b2840;transition:transform .15s}
+.gcard:hover,.gcard:focus-visible{transform:translateY(-3px)}
+.gcard img{width:100%;height:auto;display:block}
+.gcard b{color:#fff;font-size:19px;padding:8px 16px 0}
+.gcard span{color:#c9c6dc;font-size:15px;padding:0 16px}
+.gcard em{font-style:normal;font-weight:700;color:#ffd23f;padding:4px 16px 0}
 .break{margin:40px 0 0;padding:18px 20px;border:1px dashed var(--line);border-radius:6px;max-width:70ch;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
 .break p{margin:0;color:var(--muted)}
 .break b{color:var(--ink)}
@@ -351,7 +368,7 @@ footer .legal strong{color:var(--ink);font-weight:500}
 
 <header class="top">
   <a class="brand" href="./">ApplySteward™<span>AI job-search aide</span></a>
-  <span class="toplinks"><a class="gh" href="arcade/">Play the game</a><a class="gh" href="desk/">Your desk</a><a class="gh" href="guides/">Guides</a></span>
+  <span class="toplinks"><a class="gh" href="#games">Free games</a><a class="gh" href="desk/">Your desk</a><a class="gh" href="guides/">Guides</a></span>
 </header>
 
 <main class="wrap">
@@ -367,7 +384,9 @@ footer .legal strong{color:var(--ink);font-weight:500}
         <li>Free, with no account</li>
         <li>About six minutes</li>
         <li>Your answers stay on your device</li>
+        <li>Kind words built in</li>
       </ul>
+      <p class="gamechip">Need a breather? Play our two free games: <a href="arcade/" data-g="hero-invaders">Rejection Invaders</a> and <a href="arcade/ghosted/" data-g="hero-ghosted">Ghosted</a>.</p>
       <div class="tray-mobile" id="tray-mobile"></div>
       <p class="how">New to AI? That's fine. Your answers become a short set of rules. You copy them once and paste them into an AI helper, such as ChatGPT, and we show you how. There is nothing to install, and it never applies for you.</p>
     
@@ -741,19 +760,45 @@ footer .legal strong{color:var(--ink);font-weight:500}
         </div>
       </a>
     </div>
+    <div class="kind" id="kind">
+      <img src="guides/img/spot-heart.svg" alt="" width="400" height="300" loading="lazy">
+      <h2>On your side, on the hard days too</h2>
+      <p>Job hunting can be stressful and lonely. ApplySteward is built to be kind as well as useful.</p>
+      <ul>
+        <li><b>Encouragement as you go:</b> friendly notes through setup and on your desk, like celebrating an interview as a real step forward.</li>
+        <li><b>A kind AI helper:</b> your rules ask it to point out what is genuinely going well, treat rejection and silence as information rather than a verdict on you, and never give false praise.</li>
+        <li><b>Support when it's heavy:</b> if you tell it you are struggling, it responds as a person first and reminds you that free help is there, such as Samaritans on 116 123 in the UK and Ireland.</li>
+        <li><b>Free guides</b> on <a href="guides/">CVs, interviews, redundancy and more</a>, each ending with a word for the hard days. And two free <a href="arcade/">arcade games</a> for a laugh when you need a break.</li>
+      </ul>
+    </div>
     <ul class="also">
       <li><b>Works with the AI you already use:</b> Claude, ChatGPT, Gemini or Microsoft Copilot.</li>
       <li><b>Points you to the right job boards</b> for your country and your field.</li>
       <li><b>Keeps your tracker for you</b> on <a href="desk/">your desk</a>, with a download for Excel or Google Sheets.</li>
       <li><b>Never applies or sends anything</b> without you.</li>
+      <li><b>Keeps you going</b> with honest, kind encouragement, because job hunting is hard.</li>
     </ul>
     <p><button class="btn btn-primary" type="button" id="start2">Start setup, free</button></p>
-    <div class="break">
-      <p><b>Need a break from the job hunt?</b> Play Rejection Invaders or Ghosted, two free 80s arcade games for job seekers. Two minutes, no sign-up.</p>
-      <a class="btn btn-quiet" href="arcade/">Play the game</a>
-    </div>
+    <section class="games" id="games" aria-labelledby="games-h">
+      <h2 id="games-h">Two free games for a well-earned break</h2>
+      <p>Job hunting is serious. These aren't. Two quick 80s-style arcade games made for job seekers. No sign-up, about two minutes a round, and they work on phones too.</p>
+      <div class="gcards">
+        <a class="gcard" href="arcade/" data-g="card-invaders">
+          <img src="arcade/thumb-invaders.jpg" alt="Rejection Invaders game screen" width="640" height="336" loading="lazy">
+          <b>Rejection Invaders</b>
+          <span>Blast the "Unfortunately..." emails, ATS bots and ghosting recruiters with your CV cannon.</span>
+          <em>Play Rejection Invaders &rarr;</em>
+        </a>
+        <a class="gcard" href="arcade/ghosted/" data-g="card-ghosted">
+          <img src="arcade/ghosted/thumb-ghosted.jpg" alt="Ghosted office maze game screen" width="640" height="336" loading="lazy">
+          <b>Ghosted</b>
+          <span>Collect interview invites around the office maze and dodge the ghosts of the job hunt. Grab a Referral to turn the tables.</span>
+          <em>Play Ghosted &rarr;</em>
+        </a>
+      </div>
+    </section>
     <h2 class="faq-h">Questions</h2>
-    <div class="faq"><details><summary>I've never used AI. Can I do this?</summary><p>Yes. If you can copy and paste, you can use it. You answer a few questions, copy one piece of text and paste it into an AI helper such as ChatGPT. Then you paste in job adverts and it tells you which are worth your time. You can't break anything, and it never sends or applies for anything.</p></details><details><summary>Is ApplySteward free?</summary><p>Yes, for personal use, while I test it. Setting up your rules, the job site suggestions, sorting jobs, your desk, writing messages, interview practice and the weekly review are all included. There is no account, no card and no subscription. If paid extras ever come, I'll say so clearly here first.</p></details><details><summary>Does it apply for jobs for me?</summary><p>No. It screens, tracks and drafts. You decide what to send and you press send every time. That protects your reputation and your accounts on job sites.</p></details><details><summary>Which AI do I need?</summary><p>Any one of Claude, ChatGPT, Gemini or Microsoft Copilot, and the free versions are enough to start. Having your inbox checked for you each morning currently needs a paid Claude plan.</p></details><details><summary>Is my data safe?</summary><p>What you type on this site stays on your own device. There is no account to create here, and we never see your answers, your CV or your emails. They go only where you paste them: into your own AI helper. On a shared computer, press Clear my answers before you leave.</p></details><details><summary>Which job boards should I use?</summary><p>The setup questions suggest the main job sites for your country and specialist ones for your field, such as NHS Jobs, eFinancialCareers or Tes. You ask those sites to email you new jobs each day, and your AI helper does the sorting.</p></details><details><summary>Who built it?</summary><p>Yousef Serrag, who is learning to build with AI and shares ApplySteward free to help people find work and feel at ease with AI. Feedback is very welcome on LinkedIn.</p></details></div>
+    <div class="faq"><details><summary>I've never used AI. Can I do this?</summary><p>Yes. If you can copy and paste, you can use it. You answer a few questions, copy one piece of text and paste it into an AI helper such as ChatGPT. Then you paste in job adverts and it tells you which are worth your time. You can't break anything, and it never sends or applies for anything.</p></details><details><summary>Is ApplySteward free?</summary><p>Yes, for personal use, while I test it. Setting up your rules, the job site suggestions, sorting jobs, your desk, writing messages, interview practice and the weekly review are all included. There is no account, no card and no subscription. If paid extras ever come, I'll say so clearly here first.</p></details><details><summary>Job hunting is getting me down. Can this help?</summary><p>You are not alone, and feeling low during a job search is very common. ApplySteward tries to take some of the weight off: it sorts the noise so you spend energy only where it counts, and your AI helper is set up to be kind, notice real progress and never make you feel judged. Our <a href="guides/">free guides</a> each end with a word for the hard days. If things feel too much, please talk to someone you trust. In the UK and Ireland you can call Samaritans for free, any time, on 116 123.</p></details><details><summary>Does it apply for jobs for me?</summary><p>No. It screens, tracks and drafts. You decide what to send and you press send every time. That protects your reputation and your accounts on job sites.</p></details><details><summary>Which AI do I need?</summary><p>Any one of Claude, ChatGPT, Gemini or Microsoft Copilot, and the free versions are enough to start. Having your inbox checked for you each morning currently needs a paid Claude plan.</p></details><details><summary>Is my data safe?</summary><p>What you type on this site stays on your own device. There is no account to create here, and we never see your answers, your CV or your emails. They go only where you paste them: into your own AI helper. On a shared computer, press Clear my answers before you leave.</p></details><details><summary>Which job boards should I use?</summary><p>The setup questions suggest the main job sites for your country and specialist ones for your field, such as NHS Jobs, eFinancialCareers or Tes. You ask those sites to email you new jobs each day, and your AI helper does the sorting.</p></details><details><summary>Who built it?</summary><p>Yousef Serrag, who is learning to build with AI and shares ApplySteward free to help people find work and feel at ease with AI. Feedback is very welcome on LinkedIn.</p></details></div>
   </div>
 </section>
 
@@ -1189,5 +1234,6 @@ footer .legal strong{color:var(--ink);font-weight:500}
   if(maxReached > 0) window.addEventListener("load", function(){ setTimeout(function(){ count("setup-returned"); }, 1500); });
 })();
 </script>
+<script>document.querySelectorAll("[data-g]").forEach(function(a){a.addEventListener("click",function(){window.asCount&&asCount("home-game-"+a.dataset.g)})})</script>
 </body>
 </html>
